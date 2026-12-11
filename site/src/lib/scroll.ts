@@ -24,9 +24,12 @@ export function startSmoothScroll() {
 export function scrollToId(id: string) {
   const el = id === 'top' ? document.body : document.getElementById(id)
   if (!el) return
-  if (lenis) lenis.scrollTo(id === 'top' ? 0 : (el as HTMLElement), { offset: -72 })
+  // Land with the section heading about 110px below the top, not the section's padding.
+  const pad = id === 'top' ? 0 : parseFloat(getComputedStyle(el).paddingTop) || 0
+  const offset = Math.round(pad - 110)
+  if (lenis) lenis.scrollTo(id === 'top' ? 0 : (el as HTMLElement), { offset })
   else if (id === 'top') window.scrollTo({ top: 0 })
-  else el.scrollIntoView({ block: 'start' })
+  else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset })
   if (id !== 'top') history.replaceState(null, '', `#${id}`)
   // move keyboard focus for accessibility
   const focusable = id === 'top' ? document.getElementById('top') : el

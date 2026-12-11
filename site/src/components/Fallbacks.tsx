@@ -7,12 +7,12 @@ export function HexFallback() {
       return `${cx + r * Math.cos(a)},${cy + r * Math.sin(a) * 0.55}`
     }).join(' ')
   const nodes: [number, number, string][] = [
-    [820, 380, '#22d3ee'],
-    [1080, 250, '#a855f7'],
-    [600, 230, '#3b82f6'],
+    [1000, 430, '#22d3ee'],
+    [1230, 250, '#a855f7'],
+    [880, 220, '#3b82f6'],
   ]
   return (
-    <svg className="h-full w-full" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg className="h-full w-full opacity-45 md:opacity-100" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <radialGradient id="hf-glow">
           <stop offset="0" stopColor="#22d3ee" stopOpacity=".35" />

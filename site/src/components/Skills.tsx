@@ -17,7 +17,7 @@ function SkillFallback({ selected }: { selected: string }) {
           return (
             <span
               key={g.id}
-              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-md border px-2 py-1 font-mono text-[11px]"
+              className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-md border px-2 py-1 font-mono text-[11px]"
               style={{ left: `${50 + Math.sin(a) * 40}%`, top: `${50 - Math.cos(a) * 40}%`, color: g.color, borderColor: `${g.color}66`, background: g.id === selected ? `${g.color}22` : 'transparent' }}
             >
               {g.title.replace('Cloud Platform: ', '')}

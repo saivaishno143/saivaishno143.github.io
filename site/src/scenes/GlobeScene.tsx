@@ -89,7 +89,7 @@ function Globe({ low, reduced }: { low: boolean; reduced: boolean }) {
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[dots, 3]} />
         </bufferGeometry>
-        <pointsMaterial color="#5eead4" size={0.028} sizeAttenuation transparent opacity={0.85} map={getGlowTexture()} depthWrite={false} />
+        <pointsMaterial color="#67e8f9" size={0.1} sizeAttenuation transparent opacity={1} map={getGlowTexture()} depthWrite={false} />
       </points>
       {/* atmosphere */}
       <mesh scale={1.18}>
@@ -134,7 +134,7 @@ export default function GlobeScene({ active, reduced }: SceneProps) {
       frameloop={frameloopFor(active, false)}
       dpr={low ? [1, 1.5] : [1, 2]}
       gl={{ antialias: true, alpha: true }}
-      camera={{ position: [0, 0, 6.2], fov: 40 }}
+      camera={{ position: [0, 0, 7.4], fov: 40 }}
     >
       <ambientLight intensity={0.6} />
       <pointLight position={[5, 3, 5]} intensity={40} color="#22d3ee" />

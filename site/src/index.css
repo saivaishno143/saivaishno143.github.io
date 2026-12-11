@@ -141,7 +141,7 @@
 }
 
 /* Pipeline connectors: --p (0..1) is animated by GSAP */
-@property --p { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
 .pipe-link { background: rgba(148,197,255,.12); border-radius: 2px; overflow: hidden; }
 .pipe-link::after {
   content: ''; position: absolute; inset: 0; transform-origin: top; transform: scaleY(var(--p));
@@ -158,3 +158,7 @@
   .pipe-link::after { transform-origin: left; transform: scaleX(var(--p)); background: linear-gradient(90deg, #34d399, #22d3ee); }
   .pipe-link::before { top: 0; bottom: 0; height: auto; left: -30%; width: 30%; background: linear-gradient(90deg, transparent, #e0f2fe, transparent); animation-name: flow-x; }
 }
+
+/* Scroll cue only where it has room under the hero content */
+.scroll-cue { display: none; }
+@media (min-height: 961px) and (min-width: 640px) { .scroll-cue { display: flex; } }

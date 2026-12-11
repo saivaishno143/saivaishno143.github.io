@@ -13,7 +13,7 @@ export type SkillSceneProps = {
   onHoverSkill: (s: { group: string; skill: Skill } | null) => void
 }
 
-const R = 3.3
+const R = 3.1
 const hubPos = (i: number) => {
   const a = (i / skillGroups.length) * Math.PI * 2
   return new THREE.Vector3(Math.sin(a) * R, Math.cos(a * 2) * 0.35, Math.cos(a) * R)
@@ -93,7 +93,7 @@ function Hub({
         <div
           className="whitespace-nowrap rounded-md px-2 py-1 font-mono text-[11px] tracking-wider transition-all duration-300"
           style={{
-            transform: 'translateY(-34px)',
+            transform: `translateY(-34px) scale(${isSel ? 1 : 0.85})`,
             color: isSel ? '#04060c' : g.color,
             background: isSel ? g.color : 'rgba(4,6,12,.6)',
             border: `1px solid ${g.color}66`,
@@ -192,8 +192,8 @@ export default function SkillScene({ active, reduced, ...p }: SceneProps & Skill
       frameloop={frameloopFor(active, false)}
       dpr={low ? [1, 1.5] : [1, 2]}
       gl={{ antialias: true, alpha: true }}
-      camera={{ position: [0, 2.6, 8.6], fov: 42 }}
-      onCreated={({ camera }) => camera.lookAt(0, -0.3, 0)}
+      camera={{ position: [0, 3.4, 11], fov: 40 }}
+      onCreated={({ camera }) => camera.lookAt(0, -0.2, 0)}
       onPointerMissed={() => p.onHoverSkill(null)}
     >
       <ambientLight intensity={0.5} />

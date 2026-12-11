@@ -219,6 +219,8 @@ function World({ low, reduced }: { low: boolean; reduced: boolean }) {
 
 export default function HeroScene({ active, reduced }: SceneProps) {
   const low = isLowPower()
+  // layout follows screen width; low power only lowers quality
+  const wide = typeof window !== 'undefined' && window.innerWidth >= 1024
   return (
     <Canvas
       className="!absolute inset-0"
@@ -233,8 +235,11 @@ export default function HeroScene({ active, reduced }: SceneProps) {
       <pointLight position={[0, 5, 4]} intensity={60} color={CYAN} distance={22} />
       <pointLight position={[-6, 3, -4]} intensity={40} color={VIOLET} distance={20} />
       <pointLight position={[6, -1, 3]} intensity={18} color={EMBER} distance={14} />
-      <PointerParallax base={[low ? 1.2 : -1.6, 2.4, low ? 14 : 11]} look={[low ? 1 : -0.4, 0.6, -1]} strength={reduced ? 0 : 1.2} />
-      <World low={low} reduced={reduced} />
+      <PointerParallax base={[wide ? -1.6 : 1.2, 2.4, wide ? 11 : 14]} look={[wide ? -0.4 : 1, 0.6, -1]} strength={reduced ? 0 : 1.2} />
+      {/* on wide screens the scene sits to the right of the headline */}
+      <group position={[wide ? 3.0 : 0, 0, 0]}>
+        <World low={low} reduced={reduced} />
+      </group>
     </Canvas>
   )
 }

@@ -23,12 +23,12 @@ export function Hero() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_70%_40%,rgba(34,211,238,.10),transparent_60%),radial-gradient(ellipse_50%_50%_at_20%_80%,rgba(168,85,247,.10),transparent_60%)]" />
       <SceneFrame
         scene={HeroScene}
-        className="absolute inset-0"
+        className="absolute inset-0 opacity-40 lg:opacity-100"
         label="Animated 3D cloud infrastructure: Kubernetes clusters with Docker containers and server nodes connected by glowing network lines"
         fallback={<HexFallback />}
       />
       {/* readability veil over the 3D scene */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(4,6,12,.92)_0%,rgba(4,6,12,.7)_38%,rgba(4,6,12,.05)_70%)] max-lg:bg-[linear-gradient(180deg,rgba(4,6,12,.55),rgba(4,6,12,.85)_60%,#04060c)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(4,6,12,.92)_0%,rgba(4,6,12,.7)_38%,rgba(4,6,12,.05)_70%)] max-lg:bg-[linear-gradient(180deg,rgba(4,6,12,.35),rgba(4,6,12,.8)_55%,#04060c)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-void" />
 
       <div className="container-x relative z-10">
@@ -54,8 +54,13 @@ export function Hero() {
           <motion.p {...up(0.85)} className="mt-6 font-mono text-[13px] leading-relaxed tracking-wide text-cyan/90 sm:text-sm">
             {profile.subtitle.split(' | ').map((s, i, a) => (
               <span key={s}>
-                {s}
-                {i < a.length - 1 && <span className="mx-2 text-violet/80">|</span>}
+                <span className="whitespace-nowrap">{s}</span>
+                {i < a.length - 1 && (
+                  <>
+                    {' '}
+                    <span className="mx-1 text-violet/80">|</span>{' '}
+                  </>
+                )}
               </span>
             ))}
           </motion.p>
@@ -105,7 +110,7 @@ export function Hero() {
           e.preventDefault()
           scrollToId('about')
         }}
-        className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[11px] font-mono tracking-[.25em] text-dim hover:text-cyan"
+        className="scroll-cue absolute bottom-8 left-1/2 z-10 -translate-x-1/2 flex-col items-center gap-2 text-[11px] font-mono tracking-[.25em] text-dim hover:text-cyan"
         aria-label="Scroll to About"
       >
         <span className="relative flex h-10 w-6 justify-center rounded-full border border-dim/50 pt-2">
