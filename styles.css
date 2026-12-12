@@ -328,9 +328,3 @@ footer{border-top:1px solid var(--stroke);padding:28px max(5vw,16px);display:fle
 #home.nogl #heroCanvas{background:radial-gradient(60% 60% at 70% 45%,rgba(34,211,238,.18),transparent 70%),radial-gradient(40% 40% at 85% 70%,rgba(167,139,250,.16),transparent 70%)}
 #skillCanvas.nogl{display:none}
 #globe.nogl{background:radial-gradient(circle at 50% 50%,rgba(34,211,238,.25) 0 30%,rgba(34,211,238,.06) 31%,transparent 60%)}
-.viz.v3{background:radial-gradient(circle at 25% 25%,rgba(52,211,153,.18),transparent 55%),radial-gradient(circle at 80% 80%,rgba(34,211,238,.2),transparent 55%),#05100f}
-.viz.v4{background:radial-gradient(circle at 75% 25%,rgba(59,130,246,.24),transparent 55%),radial-gradient(circle at 20% 80%,rgba(167,139,250,.2),transparent 55%),#070a17}
-.wfgrid rect{fill:#071a1c;stroke:#22d3ee;stroke-opacity:.55;animation:wf 2.4s ease-in-out infinite}
-.wfgrid rect:nth-child(3n){stroke:#34d399;animation-delay:.4s}.wfgrid rect:nth-child(3n+1){animation-delay:.8s}.wfgrid rect:nth-child(5n){stroke:#a78bfa;animation-delay:1.2s}
-@keyframes wf{0%,100%{fill:#071a1c}50%{fill:#0d3a3f}}
-@media(prefers-reduced-motion:reduce){.wfgrid rect{animation:none}}

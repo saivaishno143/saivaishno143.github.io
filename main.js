@@ -240,8 +240,7 @@ const COMMANDS = {
   projects: () => [
     [['1. ', 'v'], ['gitops-eks-platform', 'p', LINKS.gh + '/gitops-eks-platform']], [['   GitOps platform on EKS · Terraform · Argo CD · Helm · Prometheus']],
     [['2. ', 'v'], ['devsecops-cicd-k8s', 'p', LINKS.gh + '/devsecops-cicd-k8s']], [['   Security gates in GitHub Actions · SonarQube · Trivy · Helm to EKS']],
-    [['3. ', 'v'], ['actions-journey', 'p', LINKS.gh + '/actions-journey']], [['   21 GitHub Actions workflows and 2 composite actions']],
-    [['4. ', 'v'], ['GithubActions-Demo', 'p', LINKS.gh + '/GithubActions-Demo']], [['   Flask app · Docker Hub images · self-hosted deploy · GitHub Pages']]],
+  ],
   certs: () => [[['✓ ', 'g'], ['KCNA, Kubernetes and Cloud Native Associate (CNCF)']], [['✓ ', 'g'], ['AWS Certified Cloud Practitioner']]],
   education: () => [[['B.Tech, Computer Science and Engineering', 'p']], [['Bapatla Engineering College · 2020 to 2024 · CGPA 8.5/10']]],
   contact: () => [[['email     ', 'd'], [LINKS.mail, 'p']], [['linkedin  ', 'd'], ['linkedin.com/in/vaishno-allada', '', LINKS.li]], [['github    ', 'd'], ['github.com/saivaishno143', '', LINKS.gh]]],
