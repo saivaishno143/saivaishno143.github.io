@@ -1,52 +1,353 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Allada Vaishno | DevOps Engineer, AWS, Kubernetes, CI/CD</title>
-    <meta name="description" content="Allada Vaishno is a DevOps Engineer building cloud infrastructure on AWS with Terraform, CI/CD with GitHub Actions, GitOps with ArgoCD and production Kubernetes on Amazon EKS." />
-    <meta name="author" content="Allada Vaishno" />
-    <meta name="theme-color" content="#04060c" />
-    <meta name="color-scheme" content="dark" />
-    <link rel="canonical" href="https://saivaishno143.github.io/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Allada Vaishno | DevOps Engineer" />
-    <meta property="og:description" content="Engineering the future of cloud infrastructure: AWS, Terraform, Kubernetes, GitOps and CI/CD automation." />
-    <meta property="og:url" content="https://saivaishno143.github.io/" />
-    <meta property="og:image" content="https://saivaishno143.github.io/og.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Allada Vaishno",
-        "jobTitle": "DevOps Engineer",
-        "url": "https://saivaishno143.github.io/",
-        "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN" },
-        "worksFor": { "@type": "Organization", "name": "Servion Global Solutions" },
-        "alumniOf": "Bapatla Engineering College",
-        "sameAs": ["https://www.linkedin.com/in/vaishno-allada-13571323b", "https://github.com/saivaishno143"],
-        "knowsAbout": ["DevOps", "AWS", "Amazon EKS", "Kubernetes", "Docker", "Terraform", "GitHub Actions", "ArgoCD", "Helm", "Istio", "Prometheus", "Grafana"]
-      }
-    </script>
-    <script type="module" crossorigin src="./assets/index-D02TkTUe.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
-    <link rel="modulepreload" crossorigin href="./assets/r3f-CzE2lfvh.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DJjwEmCz.css">
-  </head>
-  <body>
-    <div id="boot" aria-hidden="true">
-      <div class="boot-ring"></div>
-      <p>initializing cluster<span>...</span></p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allada Vaishno, DevOps Engineer</title>
+<meta name="description" content="Allada Vaishno, DevOps Engineer: AWS, Amazon EKS, Kubernetes, Terraform, GitHub Actions, ArgoCD, Istio and observability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10"/></symbol>
+  <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.5v6M12 14.6v5.9M3.5 12h6M14.6 12h5.9M6 6l4.2 4.2M13.8 13.8L18 18M18 6l-4.2 4.2M10.2 13.8L6 18"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9c0 5-6 4-11 8.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-5 3 3 5-6"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-5.5 5.5M12 12l5.5 5.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.5-.9-1.6-1.4-3-1.4-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.4M12 6.3v1.5M12 16.2v1.5"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 2 4 5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 6l4 4M3 21l9-9M13 3l8 8-3 3-8-8z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 15h10"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></symbol>
+  <symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.95 1.32-1.95 2.69V21h-4z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
+</svg>
+
+<div id="boot" aria-hidden="true"><div class="box">
+  <div><b>$</b> terraform apply <span id="b1"></span></div>
+  <div><b>$</b> kubectl get nodes <span id="b2"></span></div>
+  <div><b>$</b> argocd app sync portfolio <span id="b3"></span></div>
+  <div class="bar"><i id="bbar"></i></div>
+</div></div>
+<div id="prog"></div>
+<div id="glow" aria-hidden="true"></div>
+
+<nav class="glass" id="nav" aria-label="Main">
+  <a class="logo" href="#home"><i>AV</i><span>Allada Vaishno</span></a>
+  <div class="links" id="links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#terminal">Terminal</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a class="btn pri cta mag" href="#contact">Let's Connect</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Open menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+</nav>
+
+<main>
+<!-- ===== HERO ===== -->
+<header id="home" class="band">
+  <div id="heroCanvas" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-in">
+      <div class="who glass"><span class="dot"></span>Allada Vaishno · DevOps Engineer at Servion Global Solutions</div>
+      <h1 class="h1" id="h1"><span class="w"><span>Engineering</span></span> <span class="w"><span>the</span></span> <span class="w"><span>future</span></span> <span class="w"><span>of</span></span> <span class="w"><span class="hl">cloud</span></span> <span class="w"><span class="hl">infrastructure</span></span></h1>
+      <p class="sub"><span>DevOps Engineer</span><span>Cloud Infrastructure</span><span>CI/CD Automation</span><span>Kubernetes</span><span>Docker</span></p>
+      <p class="intro">I build infrastructure that is <strong>scalable, secure, automated and reliable</strong>. Terraform shapes AWS, GitHub Actions and ArgoCD ship every change to Amazon EKS, and Prometheus and Grafana keep production in view.</p>
+      <div class="hero-btns">
+        <a class="btn pri mag" href="#projects">Explore My Work<svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn mag" href="#contact">Let's Connect</a>
+      </div>
     </div>
-    <div id="root"></div>
-    <noscript>
-      <main style="font-family:system-ui;color:#e6f0ff;background:#04060c;padding:40px;max-width:720px;margin:auto">
-        <h1>Allada Vaishno, DevOps Engineer</h1>
-        <p>AWS, Terraform, Docker, Kubernetes on Amazon EKS, Helm, ArgoCD, Istio, GitHub Actions, Prometheus, Grafana and ELK.</p>
-        <p><a style="color:#22d3ee" href="https://www.linkedin.com/in/vaishno-allada-13571323b">LinkedIn</a> · <a style="color:#22d3ee" href="https://github.com/saivaishno143">GitHub</a></p>
-      </main>
-    </noscript>
-  </body>
+  </div>
+  <div class="hero-hud" aria-hidden="true">
+    <div class="hud glass"><div class="row"><span>cluster</span><b>amazon-eks</b></div><div class="row"><span>mesh</span><b>istio mTLS</b></div><div class="row"><span>sync</span><b class="ok">● healthy</b></div></div>
+    <div class="hud glass"><div class="row"><span>pipeline</span><b>github-actions</b></div><div class="row"><span>scan</span><b>sonarqube · trivy</b></div><div class="row"><span>deploy</span><b class="ok" id="hudDeploy">● synced</b></div></div>
+  </div>
+  <a class="scroll-ind" href="#about" aria-label="Scroll to About"><span class="mouse"><i></i></span>Scroll</a>
+</header>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" class="band grad">
+  <div class="wrap about">
+    <div>
+      <p class="kick rv">About me</p>
+      <h2 class="h2 rv">Automation first. <em>Reliability always.</em></h2>
+      <div class="tabs" role="tablist" aria-label="About topics" id="abTabs"></div>
+      <div class="pane glass rv" role="tabpanel" id="abPane" aria-live="polite"></div>
+      <div class="stats">
+        <div class="stat glass rv"><b data-to="2.5" data-suf="+">2.5+</b><span>Years in DevOps</span></div>
+        <div class="stat glass rv"><b id="skCount" data-to="67">67</b><span>Skills on my resume</span></div>
+        <div class="stat glass rv"><b data-to="2">2</b><span>Certifications</span></div>
+      </div>
+    </div>
+    <div class="scene3d glass rv" id="aboutCanvas" aria-label="3D server rack with blinking status lights orbited by automation rings">
+      <div class="fallback" style="position:absolute;inset:0;place-items:center"><svg viewBox="0 0 200 260" width="180" aria-hidden="true"><rect x="40" y="10" width="120" height="240" rx="10" fill="#0b1120" stroke="#22d3ee" stroke-opacity=".5"/><g fill="#22d3ee"><rect x="56" y="30" width="88" height="10" rx="3" opacity=".7"/><rect x="56" y="60" width="88" height="10" rx="3" opacity=".4"/><rect x="56" y="90" width="88" height="10" rx="3" opacity=".7"/><rect x="56" y="120" width="88" height="10" rx="3" fill="#a78bfa"/><rect x="56" y="150" width="88" height="10" rx="3" opacity=".4"/><rect x="56" y="180" width="88" height="10" rx="3" opacity=".7"/></g></svg></div>
+      <span class="tagline">Drag to rotate</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="kick rv">Skill universe</p>
+      <h2 class="h2 rv">An ecosystem, <em>not a checklist.</em></h2>
+      <p class="lede rv">Each hub is a discipline and each node a tool I use. Drag to explore, hover or tap a node, or pick from the panel.</p>
+    </div>
+    <div class="universe">
+      <div id="skillCanvas" class="glass rv" aria-label="Interactive 3D map of skill categories and tools">
+        <p class="tip">Drag to orbit · hover a node</p>
+      </div>
+      <div class="skpanel glass rv">
+        <div class="cats" id="cats" role="group" aria-label="Skill categories"></div>
+        <div class="techs" id="techs"></div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+    </div>
+    <details class="all glass rv">
+      <summary>Full skill list from my resume <svg class="ic"><use href="#i-down"/></svg></summary>
+      <div class="allgrid" id="allSkills"></div>
+    </details>
+  </div>
+</section>
+
+<!-- ===== PIPELINE ===== -->
+<section id="pipeline" class="band grad">
+  <div class="wrap">
+    <div class="head">
+      <p class="kick rv">DevOps workflow</p>
+      <h2 class="h2 rv">From commit to <em>production</em>, automatically.</h2>
+      <p class="lede rv">The delivery flow I build and run. Hover or tap any stage to see what happens there.</p>
+    </div>
+    <div class="run glass rv">
+      <div class="run-top">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span>workflow <b>build-scan-deploy</b></span>
+        <span>branch <b>main</b></span>
+        <span>target <b>amazon-eks</b></span>
+        <span class="status" id="runStatus"><i></i><span id="runText">Running</span></span>
+      </div>
+      <div class="stages" id="stages"></div>
+      <div class="run-bottom">
+        <div class="sinfo" id="sinfo" aria-live="polite"></div>
+        <div class="log" id="log" aria-hidden="true"></div>
+      </div>
+    </div>
+    <p class="note">The run above is an illustration of my workflow, not a live system.</p>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects" class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="kick rv">Case studies</p>
+      <h2 class="h2 rv">Platforms built <em>end to end.</em></h2>
+    </div>
+
+    <article class="case glass rv">
+      <div class="viz v1" aria-label="Architecture: GitHub Actions builds, ArgoCD syncs Helm charts to Amazon EKS provisioned by Terraform, monitored by Prometheus, Grafana, Fluent Bit and CloudWatch">
+        <svg viewBox="0 0 520 400">
+          <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
+          <g class="spin"><circle cx="260" cy="200" r="150" fill="none" stroke="#22d3ee" stroke-opacity=".18" stroke-dasharray="2 10"/></g>
+          <circle cx="260" cy="200" r="104" fill="none" stroke="url(#g1)" stroke-opacity=".5" stroke-width="1.5"/>
+          <path class="flow" stroke="#22d3ee" d="M260 96A104 104 0 0 1 364 200"/>
+          <path class="flow" stroke="#3b82f6" d="M364 200A104 104 0 0 1 260 304"/>
+          <path class="flow" stroke="#a78bfa" d="M260 304A104 104 0 0 1 156 200"/>
+          <path class="flow" stroke="#22d3ee" d="M156 200A104 104 0 0 1 260 96"/>
+          <g transform="translate(260 200)">
+            <polygon points="0,-46 40,-23 40,23 0,46 -40,23 -40,-23" fill="#0b1630" stroke="#22d3ee" stroke-width="2"/>
+            <text class="lbl" text-anchor="middle" y="-2">Amazon EKS</text><text class="sm" text-anchor="middle" y="16">Helm releases</text>
+          </g>
+          <g transform="translate(260 96)"><rect x="-62" y="-22" width="124" height="44" rx="12" fill="#0b1120" stroke="#22d3ee"/><text class="lbl" text-anchor="middle" y="5">GitHub Actions</text></g>
+          <g transform="translate(364 200)"><rect x="-50" y="-22" width="100" height="44" rx="12" fill="#0b1120" stroke="#3b82f6"/><text class="lbl" text-anchor="middle" y="5">ArgoCD</text></g>
+          <g transform="translate(260 304)"><rect x="-74" y="-22" width="148" height="44" rx="12" fill="#0b1120" stroke="#a78bfa"/><text class="lbl" text-anchor="middle" y="5">Prometheus · Grafana</text></g>
+          <g transform="translate(156 200)"><rect x="-54" y="-22" width="108" height="44" rx="12" fill="#0b1120" stroke="#22d3ee"/><text class="lbl" text-anchor="middle" y="5">Terraform</text></g>
+          <text class="sm" x="380" y="120">CI</text><text class="sm" x="380" y="292">GitOps CD</text><text class="sm" x="110" y="292">observe</text><text class="sm" x="110" y="120">provision</text>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="tagrow"><span>GitOps</span><span>Kubernetes platform</span></div>
+        <h3>Production-Ready GitOps Platform on Amazon EKS</h3>
+        <div class="ps">
+          <div><h4>Problem</h4><p>Kubernetes releases need a scalable, version-controlled foundation that stays consistent across environments.</p></div>
+          <div><h4>Solution</h4><p>Terraform provisions AWS and EKS, GitHub Actions runs CI, and ArgoCD syncs Docker and Helm releases from Git.</p></div>
+        </div>
+        <ul class="wins">
+          <li><svg class="ic"><use href="#i-check"/></svg>Automated, synchronized deployments across environments</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Consistent, repeatable, rollback-ready releases</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>End-to-end monitoring and centralized logging with Prometheus, Grafana, Fluent Bit and CloudWatch</li>
+        </ul>
+        <ul class="chips"><li>AWS</li><li>Terraform</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>GitHub Actions</li><li>ArgoCD</li><li>Prometheus</li><li>Grafana</li><li>Fluent Bit</li><li>CloudWatch</li></ul>
+        <div class="links"><a class="btn mag" href="https://github.com/saivaishno143" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>View on GitHub</a><small>No live demo for this project</small></div>
+      </div>
+    </article>
+
+    <article class="case flip glass rv">
+      <div class="viz v2" aria-label="Architecture: GitHub Actions pipeline with SonarQube and Trivy quality gates, Terraform-built AWS, Helm deployment to Kubernetes, monitored with Prometheus, Grafana and the ELK Stack">
+        <svg viewBox="0 0 520 400">
+          <path class="flow" stroke="#a78bfa" d="M70 90H450"/>
+          <path class="flow" stroke="#fb923c" d="M450 90V200H70V310H450"/>
+          <g transform="translate(70 90)"><circle r="30" fill="#140f24" stroke="#a78bfa" stroke-width="2"/><text class="lbl" text-anchor="middle" y="5">CI</text><text class="sm" text-anchor="middle" y="50">GitHub Actions</text></g>
+          <g transform="translate(260 90)"><path d="M0-30L30 0 0 30-30 0z" fill="#140f24" stroke="#a78bfa" stroke-width="2"/><text class="lbl" text-anchor="middle" y="5">gate</text><text class="sm" text-anchor="middle" y="50">SonarQube</text></g>
+          <g transform="translate(450 90)"><path d="M0-30L30 0 0 30-30 0z" fill="#140f24" stroke="#fb923c" stroke-width="2"/><text class="lbl" text-anchor="middle" y="5">scan</text><text class="sm" text-anchor="middle" y="50">Trivy</text></g>
+          <g transform="translate(260 200)"><rect x="-80" y="-26" width="160" height="52" rx="14" fill="#140f24" stroke="#fb923c" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-1">Terraform on AWS</text><text class="sm" text-anchor="middle" y="16">infrastructure</text></g>
+          <g transform="translate(160 310)"><rect x="-70" y="-26" width="140" height="52" rx="14" fill="#140f24" stroke="#a78bfa" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-1">Helm deploy</text><text class="sm" text-anchor="middle" y="16">to Kubernetes</text></g>
+          <g transform="translate(380 310)"><rect x="-80" y="-26" width="160" height="52" rx="14" fill="#140f24" stroke="#fb923c" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-1">Prometheus · ELK</text><text class="sm" text-anchor="middle" y="16">Grafana dashboards</text></g>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="tagrow"><span>Secure CI/CD</span><span>DevSecOps</span></div>
+        <h3>Enterprise CI/CD Pipeline with Kubernetes</h3>
+        <div class="ps">
+          <div><h4>Problem</h4><p>Containerized releases need code quality and image security checked before anything reaches Kubernetes.</p></div>
+          <div><h4>Solution</h4><p>A GitHub Actions pipeline with SonarQube analysis and Trivy scanning, Terraform-built AWS and Helm deployments.</p></div>
+        </div>
+        <ul class="wins">
+          <li><svg class="ic"><use href="#i-check"/></svg>Stronger code quality and container security in every build</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Containerized workloads deployed to Kubernetes with Helm charts</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Pipeline health and app performance in Prometheus, Grafana and the ELK Stack</li>
+        </ul>
+        <ul class="chips"><li>GitHub Actions</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Terraform</li><li>SonarQube</li><li>Trivy</li><li>AWS</li><li>Prometheus</li><li>Grafana</li><li>ELK Stack</li></ul>
+        <div class="links"><a class="btn mag" href="https://github.com/saivaishno143" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>View on GitHub</a><small>No live demo for this project</small></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience" class="band grad">
+  <div class="wrap">
+    <div class="head">
+      <p class="kick rv">Experience and certifications</p>
+      <h2 class="h2 rv">The path <em>so far.</em></h2>
+    </div>
+    <div class="tl">
+      <div class="line"><i id="tlLine"></i></div>
+      <div class="ms rv">
+        <span class="pin"></span>
+        <div class="card glass">
+          <p class="when">July 2024 to present · Chennai, India</p>
+          <h3>DevOps Engineer</h3>
+          <p class="org">Servion Global Solutions</p>
+          <div class="resp" id="resp"></div>
+        </div>
+      </div>
+      <div class="ms v rv">
+        <span class="pin"></span>
+        <div class="card glass">
+          <p class="when">Certifications</p>
+          <h3>Cloud native and AWS certified</h3>
+          <div class="certs">
+            <div class="cert"><svg class="hex" viewBox="0 0 52 58" aria-hidden="true"><path d="M26 2l23 13v28L26 56 3 43V15z" fill="#0b1120" stroke="#a78bfa" stroke-width="2"/><g transform="translate(14 17)" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.5v6M12 14.6v5.9M3.5 12h6M14.6 12h5.9"/></g></svg><div><b>KCNA</b><span>Kubernetes and Cloud Native Associate, CNCF</span></div></div>
+            <div class="cert"><svg class="hex" viewBox="0 0 52 58" aria-hidden="true"><path d="M26 2l23 13v28L26 56 3 43V15z" fill="#0b1120" stroke="#a78bfa" stroke-width="2"/><g transform="translate(14 17)" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5z"/><path d="M9.5 13.5l2 2 3.5-4"/></g></svg><div><b>AWS Certified Cloud Practitioner</b><span>Amazon Web Services</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ms o rv">
+        <span class="pin"></span>
+        <div class="card glass">
+          <p class="when">2020 to 2024</p>
+          <h3>B.Tech, Computer Science and Engineering</h3>
+          <p class="org">Bapatla Engineering College · CGPA 8.5 / 10</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TERMINAL ===== -->
+<section id="terminal" class="band">
+  <div class="wrap termwrap">
+    <div>
+      <p class="kick rv">Interactive terminal</p>
+      <h2 class="h2 rv">Query me <em>like a server.</em></h2>
+      <p class="lede rv">Type a command or tap one below. Try <code>help</code>.</p>
+      <div class="cmds rv" id="cmdBtns"></div>
+    </div>
+    <div class="term glass rv">
+      <div class="bar"><i></i><i></i><i></i><span>vaishno@devops: ~</span></div>
+      <div id="out" role="log" aria-live="polite" aria-label="Terminal output"></div>
+      <form class="tin" id="tform" autocomplete="off">
+        <label for="tinput">vaishno@devops:~$</label>
+        <input id="tinput" name="cmd" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command" placeholder="help">
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="band grad">
+  <div class="wrap cc">
+    <div>
+      <p class="kick rv">Control center</p>
+      <h2 class="close rv">Let's build something <span class="hl">scalable, automated and extraordinary.</span></h2>
+      <p class="lede rv">Open to DevOps Engineer, SRE and Cloud Engineer roles. Based in Hyderabad, India.</p>
+      <div class="panel glass rv">
+        <div class="crow">
+          <span class="ib"><svg class="ic"><use href="#i-mail"/></svg></span>
+          <div><small>Email</small><b id="email">vaishnoalladacloud@gmail.com</b></div>
+          <div class="act"><button class="mini" id="copyMail" type="button"><svg class="ic" style="width:16px;height:16px"><use href="#i-copy"/></svg><span>Copy</span></button><a class="mini" href="mailto:vaishnoalladacloud@gmail.com">Email me</a></div>
+        </div>
+        <a class="crow" href="https://www.linkedin.com/in/vaishno-allada-13571323b" target="_blank" rel="noopener">
+          <span class="ib"><svg class="ic"><use href="#i-li"/></svg></span>
+          <div><small>LinkedIn</small><b>linkedin.com/in/vaishno-allada-13571323b</b></div>
+        </a>
+        <a class="crow" href="https://github.com/saivaishno143" target="_blank" rel="noopener">
+          <span class="ib"><svg class="ic"><use href="#i-gh"/></svg></span>
+          <div><small>GitHub</small><b>github.com/saivaishno143</b></div>
+        </a>
+        <div class="crow">
+          <span class="ib"><svg class="ic"><use href="#i-pin"/></svg></span>
+          <div><small>Location</small><b>Hyderabad, Telangana, India</b></div>
+        </div>
+      </div>
+      <div class="socials rv">
+        <a class="soc mag" href="https://www.linkedin.com/in/vaishno-allada-13571323b" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-li"/></svg></a>
+        <a class="soc mag" href="https://github.com/saivaishno143" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-gh"/></svg></a>
+        <a class="soc mag" href="mailto:vaishnoalladacloud@gmail.com" aria-label="Email"><svg style="fill:none;stroke:currentColor;stroke-width:1.7"><use href="#i-mail"/></svg></a>
+      </div>
+    </div>
+    <div id="globe" class="rv" aria-label="3D globe of glowing connection points with traffic arcs from Hyderabad"></div>
+  </div>
+</section>
+</main>
+
+<footer><span>© 2026 Allada Vaishno · DevOps Engineer</span><span>Built with Three.js and GSAP</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="main.js"></script>
+</body>
 </html>
