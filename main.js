@@ -14,7 +14,7 @@ if (G && ST) G.registerPlugin(ST);
 let heroStarted = false;
 
 /* ================= DATA (from resume only) ================= */
-const LINKS = { li: 'https://www.linkedin.com/in/vaishno-allada-13571323b', gh: 'https://github.com/saivaishno143', mail: 'vaishnoalladacloud@gmail.com' };
+const LINKS = { li: 'https://www.linkedin.com/in/vaishno-allada/', gh: 'https://github.com/saivaishno143', mail: 'vaishnoalladacloud@gmail.com' };
 
 const RESUME_SKILLS = [
   ['Cloud (AWS)', ['EC2','VPC','IAM','S3','EKS','ECR','Route 53','CloudFront (CDN)','CloudWatch','Elastic Load Balancer (ALB)','Auto Scaling']],
@@ -237,15 +237,19 @@ const COMMANDS = {
   about: () => [[[ABOUT[0][2]]]],
   skills: () => [[['AWS | Docker | Kubernetes | Amazon EKS | Terraform | GitHub Actions', 'p']], [['ArgoCD | Helm | Istio | Prometheus | Grafana | ELK | Linux | Bash', 'p']], [[`${total} skills in total. See the skill universe above.`, 'd']]],
   experience: () => [[['DevOps Engineer', 'p'], [' · Servion Global Solutions · July 2024 to present']], ...RESP.slice(0, 6).map(r => [['  › ', 'v'], [r[0] === 'git' ? 'Secure CI/CD with GitHub Actions' : r[1]]])],
-  projects: () => [[['1. ', 'v'], ['Production-Ready GitOps Platform on Amazon EKS', 'p']], [['   Terraform · GitHub Actions · ArgoCD · Helm · Prometheus']], [['2. ', 'v'], ['Enterprise CI/CD Pipeline with Kubernetes', 'p']], [['   GitHub Actions · SonarQube · Trivy · Helm · ELK']]],
+  projects: () => [
+    [['1. ', 'v'], ['gitops-eks-platform', 'p', LINKS.gh + '/gitops-eks-platform']], [['   GitOps platform on EKS · Terraform · Argo CD · Helm · Prometheus']],
+    [['2. ', 'v'], ['devsecops-cicd-k8s', 'p', LINKS.gh + '/devsecops-cicd-k8s']], [['   Security gates in GitHub Actions · SonarQube · Trivy · Helm to EKS']],
+    [['3. ', 'v'], ['actions-journey', 'p', LINKS.gh + '/actions-journey']], [['   21 GitHub Actions workflows and 2 composite actions']],
+    [['4. ', 'v'], ['GithubActions-Demo', 'p', LINKS.gh + '/GithubActions-Demo']], [['   Flask app · Docker Hub images · self-hosted deploy · GitHub Pages']]],
   certs: () => [[['✓ ', 'g'], ['KCNA, Kubernetes and Cloud Native Associate (CNCF)']], [['✓ ', 'g'], ['AWS Certified Cloud Practitioner']]],
   education: () => [[['B.Tech, Computer Science and Engineering', 'p']], [['Bapatla Engineering College · 2020 to 2024 · CGPA 8.5/10']]],
-  contact: () => [[['email     ', 'd'], [LINKS.mail, 'p']], [['linkedin  ', 'd'], ['linkedin.com/in/vaishno-allada-13571323b', '', LINKS.li]], [['github    ', 'd'], ['github.com/saivaishno143', '', LINKS.gh]]],
+  contact: () => [[['email     ', 'd'], [LINKS.mail, 'p']], [['linkedin  ', 'd'], ['linkedin.com/in/vaishno-allada', '', LINKS.li]], [['github    ', 'd'], ['github.com/saivaishno143', '', LINKS.gh]]],
   mission: () => [[['Automating infrastructure. Building scalable systems.', 'g']]],
   ls: () => [[[SECTIONS.join('  '), 'p']]],
   date: () => [[[new Date().toString()]]],
   'kubectl get pods': () => [[['NAME                  READY  STATUS   RESTARTS', 'd']], [['portfolio-web-7d9f    1/1    '], ['Running', 'g'], ['  0']], [['skills-api-5c8b      1/1    '], ['Running', 'g'], ['  0']], [['hire-me-6f2a         1/1    '], ['Running', 'g'], ['  0']]],
-  'sudo hire vaishno': () => [[['Access granted. ', 'g'], ['Say hello on LinkedIn: '], ['linkedin.com/in/vaishno-allada-13571323b', '', LINKS.li]]]
+  'sudo hire vaishno': () => [[['Access granted. ', 'g'], ['Say hello on LinkedIn: '], ['linkedin.com/in/vaishno-allada', '', LINKS.li]]]
 };
 COMMANDS['skills --list'] = COMMANDS.skills;
 const hist = []; let hi = 0;

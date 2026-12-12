@@ -176,7 +176,7 @@
     </div>
 
     <article class="case glass rv">
-      <div class="viz v1" aria-label="Architecture: GitHub Actions builds, ArgoCD syncs Helm charts to Amazon EKS provisioned by Terraform, monitored by Prometheus, Grafana, Fluent Bit and CloudWatch">
+      <div class="viz v1" aria-label="Architecture: GitHub Actions builds and pushes to Amazon ECR through OIDC, commits the image tag to Git, Argo CD syncs Helm releases to Amazon EKS provisioned by Terraform, observed by Prometheus, Grafana and Fluent Bit to CloudWatch">
         <svg viewBox="0 0 520 400">
           <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
           <g class="spin"><circle cx="260" cy="200" r="150" fill="none" stroke="#22d3ee" stroke-opacity=".18" stroke-dasharray="2 10"/></g>
@@ -187,59 +187,120 @@
           <path class="flow" stroke="#22d3ee" d="M156 200A104 104 0 0 1 260 96"/>
           <g transform="translate(260 200)">
             <polygon points="0,-46 40,-23 40,23 0,46 -40,23 -40,-23" fill="#0b1630" stroke="#22d3ee" stroke-width="2"/>
-            <text class="lbl" text-anchor="middle" y="-2">Amazon EKS</text><text class="sm" text-anchor="middle" y="16">Helm releases</text>
+            <text class="lbl" text-anchor="middle" y="-2">Amazon EKS</text><text class="sm" text-anchor="middle" y="16">multi-AZ VPC</text>
           </g>
           <g transform="translate(260 96)"><rect x="-62" y="-22" width="124" height="44" rx="12" fill="#0b1120" stroke="#22d3ee"/><text class="lbl" text-anchor="middle" y="5">GitHub Actions</text></g>
-          <g transform="translate(364 200)"><rect x="-50" y="-22" width="100" height="44" rx="12" fill="#0b1120" stroke="#3b82f6"/><text class="lbl" text-anchor="middle" y="5">ArgoCD</text></g>
+          <g transform="translate(364 200)"><rect x="-50" y="-22" width="100" height="44" rx="12" fill="#0b1120" stroke="#3b82f6"/><text class="lbl" text-anchor="middle" y="5">Argo CD</text></g>
           <g transform="translate(260 304)"><rect x="-74" y="-22" width="148" height="44" rx="12" fill="#0b1120" stroke="#a78bfa"/><text class="lbl" text-anchor="middle" y="5">Prometheus · Grafana</text></g>
           <g transform="translate(156 200)"><rect x="-54" y="-22" width="108" height="44" rx="12" fill="#0b1120" stroke="#22d3ee"/><text class="lbl" text-anchor="middle" y="5">Terraform</text></g>
-          <text class="sm" x="380" y="120">CI</text><text class="sm" x="380" y="292">GitOps CD</text><text class="sm" x="110" y="292">observe</text><text class="sm" x="110" y="120">provision</text>
+          <text class="sm" x="372" y="120">OIDC → ECR</text><text class="sm" x="380" y="292">app-of-apps</text><text class="sm" x="84" y="292">Fluent Bit</text><text class="sm" x="96" y="120">modules</text>
         </svg>
       </div>
       <div class="body">
         <div class="tagrow"><span>GitOps</span><span>Kubernetes platform</span></div>
-        <h3>Production-Ready GitOps Platform on Amazon EKS</h3>
+        <h3>GitOps Platform on Amazon EKS</h3>
         <div class="ps">
-          <div><h4>Problem</h4><p>Kubernetes releases need a scalable, version-controlled foundation that stays consistent across environments.</p></div>
-          <div><h4>Solution</h4><p>Terraform provisions AWS and EKS, GitHub Actions runs CI, and ArgoCD syncs Docker and Helm releases from Git.</p></div>
+          <div><h4>Problem</h4><p>Microservices need a repeatable path from a git push to production, with no long-lived cloud keys.</p></div>
+          <div><h4>Solution</h4><p>Terraform modules build the VPC and EKS, GitHub Actions pushes images to ECR through OIDC, and Argo CD promotes from dev to prod.</p></div>
         </div>
         <ul class="wins">
-          <li><svg class="ic"><use href="#i-check"/></svg>Automated, synchronized deployments across environments</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Consistent, repeatable, rollback-ready releases</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>End-to-end monitoring and centralized logging with Prometheus, Grafana, Fluent Bit and CloudWatch</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Zero-downtime rollouts, and rollback with a single git revert</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Hardened pods with HPA, PodDisruptionBudget and probes</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Alerts as code in Prometheus, logs to CloudWatch through Fluent Bit</li>
         </ul>
-        <ul class="chips"><li>AWS</li><li>Terraform</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>GitHub Actions</li><li>ArgoCD</li><li>Prometheus</li><li>Grafana</li><li>Fluent Bit</li><li>CloudWatch</li></ul>
-        <div class="links"><a class="btn mag" href="https://github.com/saivaishno143" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>View on GitHub</a><small>No live demo for this project</small></div>
+        <ul class="chips"><li>AWS</li><li>Terraform</li><li>Amazon EKS</li><li>Helm</li><li>GitHub Actions</li><li>Argo CD</li><li>Prometheus</li><li>Grafana</li><li>Fluent Bit</li><li>CloudWatch</li></ul>
+        <div class="links"><a class="btn mag" href="https://github.com/saivaishno143/gitops-eks-platform" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>View the repo</a><small>No live demo: it runs on billable AWS resources</small></div>
       </div>
     </article>
 
     <article class="case flip glass rv">
-      <div class="viz v2" aria-label="Architecture: GitHub Actions pipeline with SonarQube and Trivy quality gates, Terraform-built AWS, Helm deployment to Kubernetes, monitored with Prometheus, Grafana and the ELK Stack">
+      <div class="viz v2" aria-label="Pipeline: tests with 80 percent coverage, SonarQube quality gate and security scans, Trivy image gate that blocks the push, SBOM and push to ECR, Helm deploy to staging, manual approval, then production">
         <svg viewBox="0 0 520 400">
           <path class="flow" stroke="#a78bfa" d="M70 90H450"/>
           <path class="flow" stroke="#fb923c" d="M450 90V200H70V310H450"/>
-          <g transform="translate(70 90)"><circle r="30" fill="#140f24" stroke="#a78bfa" stroke-width="2"/><text class="lbl" text-anchor="middle" y="5">CI</text><text class="sm" text-anchor="middle" y="50">GitHub Actions</text></g>
-          <g transform="translate(260 90)"><path d="M0-30L30 0 0 30-30 0z" fill="#140f24" stroke="#a78bfa" stroke-width="2"/><text class="lbl" text-anchor="middle" y="5">gate</text><text class="sm" text-anchor="middle" y="50">SonarQube</text></g>
-          <g transform="translate(450 90)"><path d="M0-30L30 0 0 30-30 0z" fill="#140f24" stroke="#fb923c" stroke-width="2"/><text class="lbl" text-anchor="middle" y="5">scan</text><text class="sm" text-anchor="middle" y="50">Trivy</text></g>
-          <g transform="translate(260 200)"><rect x="-80" y="-26" width="160" height="52" rx="14" fill="#140f24" stroke="#fb923c" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-1">Terraform on AWS</text><text class="sm" text-anchor="middle" y="16">infrastructure</text></g>
-          <g transform="translate(160 310)"><rect x="-70" y="-26" width="140" height="52" rx="14" fill="#140f24" stroke="#a78bfa" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-1">Helm deploy</text><text class="sm" text-anchor="middle" y="16">to Kubernetes</text></g>
-          <g transform="translate(380 310)"><rect x="-80" y="-26" width="160" height="52" rx="14" fill="#140f24" stroke="#fb923c" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-1">Prometheus · ELK</text><text class="sm" text-anchor="middle" y="16">Grafana dashboards</text></g>
+          <g transform="translate(70 90)"><circle r="30" fill="#140f24" stroke="#a78bfa" stroke-width="2"/><text class="lbl" text-anchor="middle" y="5">tests</text><text class="sm" text-anchor="middle" y="50">coverage ≥ 80%</text></g>
+          <g transform="translate(260 90)"><path d="M0-30L30 0 0 30-30 0z" fill="#140f24" stroke="#a78bfa" stroke-width="2"/><text class="lbl" text-anchor="middle" y="5">gate</text><text class="sm" text-anchor="middle" y="50">SonarQube · scans</text></g>
+          <g transform="translate(450 90)"><path d="M0-30L30 0 0 30-30 0z" fill="#140f24" stroke="#fb923c" stroke-width="2"/><text class="lbl" text-anchor="middle" y="5">Trivy</text><text class="sm" text-anchor="middle" y="50">image gate</text></g>
+          <g transform="translate(260 200)"><rect x="-80" y="-26" width="160" height="52" rx="14" fill="#140f24" stroke="#fb923c" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-1">SBOM + push</text><text class="sm" text-anchor="middle" y="16">Amazon ECR</text></g>
+          <g transform="translate(160 310)"><rect x="-70" y="-26" width="140" height="52" rx="14" fill="#140f24" stroke="#a78bfa" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-1">Helm · staging</text><text class="sm" text-anchor="middle" y="16">--atomic + smoke test</text></g>
+          <g transform="translate(380 310)"><rect x="-80" y="-26" width="160" height="52" rx="14" fill="#140f24" stroke="#fb923c" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-1">Production</text><text class="sm" text-anchor="middle" y="16">after manual approval</text></g>
         </svg>
       </div>
       <div class="body">
-        <div class="tagrow"><span>Secure CI/CD</span><span>DevSecOps</span></div>
-        <h3>Enterprise CI/CD Pipeline with Kubernetes</h3>
+        <div class="tagrow"><span>DevSecOps</span><span>Secure CI/CD</span></div>
+        <h3>DevSecOps CI/CD Pipeline on Kubernetes</h3>
         <div class="ps">
-          <div><h4>Problem</h4><p>Containerized releases need code quality and image security checked before anything reaches Kubernetes.</p></div>
-          <div><h4>Solution</h4><p>A GitHub Actions pipeline with SonarQube analysis and Trivy scanning, Terraform-built AWS and Helm deployments.</p></div>
+          <div><h4>Problem</h4><p>Security scans that only produce reports don't stop vulnerable code from reaching the cluster.</p></div>
+          <div><h4>Solution</h4><p>GitHub Actions reusable workflows make SonarQube, gitleaks, bandit and Trivy release gates before a Helm deploy to EKS.</p></div>
         </div>
         <ul class="wins">
-          <li><svg class="ic"><use href="#i-check"/></svg>Stronger code quality and container security in every build</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Containerized workloads deployed to Kubernetes with Helm charts</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>Pipeline health and app performance in Prometheus, Grafana and the ELK Stack</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Images with fixable critical or high CVEs are never pushed</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>A CycloneDX SBOM for every release, and OIDC in place of static keys</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Production waits for approval; metrics in Prometheus, logs in ELK</li>
         </ul>
-        <ul class="chips"><li>GitHub Actions</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Terraform</li><li>SonarQube</li><li>Trivy</li><li>AWS</li><li>Prometheus</li><li>Grafana</li><li>ELK Stack</li></ul>
-        <div class="links"><a class="btn mag" href="https://github.com/saivaishno143" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>View on GitHub</a><small>No live demo for this project</small></div>
+        <ul class="chips"><li>GitHub Actions</li><li>SonarQube</li><li>Trivy</li><li>gitleaks</li><li>bandit</li><li>Docker</li><li>Helm</li><li>Amazon EKS</li><li>Terraform</li><li>Prometheus</li><li>ELK Stack</li></ul>
+        <div class="links"><a class="btn mag" href="https://github.com/saivaishno143/devsecops-cicd-k8s" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>View the repo</a><small>No live demo for this project</small></div>
+      </div>
+    </article>
+
+    <article class="case glass rv">
+      <div class="viz v3" aria-label="21 GitHub Actions workflows, each focused on one feature, and 2 composite actions">
+        <svg viewBox="0 0 520 400">
+          <g class="wfgrid">
+            <rect x="34" y="40" width="58" height="34" rx="9"/><rect x="102" y="40" width="58" height="34" rx="9"/><rect x="170" y="40" width="58" height="34" rx="9"/><rect x="238" y="40" width="58" height="34" rx="9"/><rect x="306" y="40" width="58" height="34" rx="9"/><rect x="374" y="40" width="58" height="34" rx="9"/><rect x="442" y="40" width="44" height="34" rx="9"/>
+            <rect x="34" y="84" width="58" height="34" rx="9"/><rect x="102" y="84" width="58" height="34" rx="9"/><rect x="170" y="84" width="58" height="34" rx="9"/><rect x="238" y="84" width="58" height="34" rx="9"/><rect x="306" y="84" width="58" height="34" rx="9"/><rect x="374" y="84" width="58" height="34" rx="9"/><rect x="442" y="84" width="44" height="34" rx="9"/>
+            <rect x="34" y="128" width="58" height="34" rx="9"/><rect x="102" y="128" width="58" height="34" rx="9"/><rect x="170" y="128" width="58" height="34" rx="9"/><rect x="238" y="128" width="58" height="34" rx="9"/><rect x="306" y="128" width="58" height="34" rx="9"/><rect x="374" y="128" width="58" height="34" rx="9"/><rect x="442" y="128" width="44" height="34" rx="9"/>
+          </g>
+          <text class="lbl" x="260" y="196" text-anchor="middle">21 workflows · one feature each</text>
+          <path class="flow" stroke="#22d3ee" d="M150 214V262"/><path class="flow" stroke="#a78bfa" d="M370 214V262"/>
+          <g transform="translate(150 292)"><rect x="-96" y="-28" width="192" height="56" rx="14" fill="#06141c" stroke="#22d3ee" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-2">announce</text><text class="sm" text-anchor="middle" y="16">composite action</text></g>
+          <g transform="translate(370 292)"><rect x="-96" y="-28" width="192" height="56" rx="14" fill="#06141c" stroke="#a78bfa" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-2">build-info</text><text class="sm" text-anchor="middle" y="16">composite action</text></g>
+          <text class="sm" x="260" y="366" text-anchor="middle">matrix · cache · artifacts · reusable workflows · SHA-pinned</text>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="tagrow"><span>GitHub Actions</span><span>Hands-on lab</span></div>
+        <h3>actions-journey</h3>
+        <div class="ps">
+          <div><h4>Goal</h4><p>Learn GitHub Actions properly, one CI/CD concept at a time, before using it in real pipelines.</p></div>
+          <div><h4>What it covers</h4><p>Matrices, caching, artifacts, reusable workflows with inputs and secrets, gated deploys and composite actions.</p></div>
+        </div>
+        <ul class="wins">
+          <li><svg class="ic"><use href="#i-check"/></svg>21 focused workflows and 2 composite actions</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Least-privilege permissions and actions pinned to a commit SHA</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Patterns reused in the DevSecOps pipeline above</li>
+        </ul>
+        <ul class="chips"><li>GitHub Actions</li><li>Reusable workflows</li><li>Composite actions</li><li>Matrix builds</li><li>Caching</li><li>Python</li></ul>
+        <div class="links"><a class="btn mag" href="https://github.com/saivaishno143/actions-journey" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>View the repo</a><small>Runs in the repo's Actions tab</small></div>
+      </div>
+    </article>
+
+    <article class="case flip glass rv">
+      <div class="viz v4" aria-label="A Flask app is linted on Python 3.9 to 3.12, built with Docker Buildx and pushed to Docker Hub, deployed on a self-hosted runner, and a static site is published to GitHub Pages">
+        <svg viewBox="0 0 520 400">
+          <path class="flow" stroke="#22d3ee" d="M120 200H210"/><path class="flow" stroke="#22d3ee" d="M310 200C350 200 350 90 400 90"/><path class="flow" stroke="#fb923c" d="M310 200H400"/><path class="flow" stroke="#a78bfa" d="M310 200C350 200 350 310 400 310"/><path class="flow" stroke="#34d399" d="M70 160V110"/>
+          <g transform="translate(70 200)"><rect x="-52" y="-30" width="104" height="60" rx="14" fill="#06141c" stroke="#22d3ee" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-2">Flask app</text><text class="sm" text-anchor="middle" y="16">/ and /health</text></g>
+          <g transform="translate(70 84)"><rect x="-58" y="-24" width="116" height="48" rx="12" fill="#06140f" stroke="#34d399" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-1">flake8 matrix</text><text class="sm" text-anchor="middle" y="15">Python 3.9 to 3.12</text></g>
+          <g transform="translate(260 200)"><rect x="-50" y="-34" width="100" height="68" rx="14" fill="#0b1630" stroke="#3b82f6" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-4">Docker</text><text class="sm" text-anchor="middle" y="14">Buildx</text></g>
+          <g transform="translate(446 90)"><rect x="-62" y="-26" width="124" height="52" rx="14" fill="#06141c" stroke="#22d3ee" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-2">Docker Hub</text><text class="sm" text-anchor="middle" y="15">branch · SHA · latest</text></g>
+          <g transform="translate(446 200)"><rect x="-62" y="-26" width="124" height="52" rx="14" fill="#160f06" stroke="#fb923c" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-2">Self-hosted</text><text class="sm" text-anchor="middle" y="15">docker compose up</text></g>
+          <g transform="translate(446 310)"><rect x="-62" y="-26" width="124" height="52" rx="14" fill="#140f24" stroke="#a78bfa" stroke-width="2"/><text class="lbl" text-anchor="middle" y="-2">GitHub Pages</text><text class="sm" text-anchor="middle" y="15">static site</text></g>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="tagrow"><span>CI/CD</span><span>Containers</span></div>
+        <h3>GithubActions-Demo</h3>
+        <div class="ps">
+          <div><h4>Goal</h4><p>Practise end-to-end CI/CD on a small Flask web app, from lint to a running container.</p></div>
+          <div><h4>Solution</h4><p>GitHub Actions lints, builds the image with Buildx, pushes it to Docker Hub, deploys it and publishes to GitHub Pages.</p></div>
+        </div>
+        <ul class="wins">
+          <li><svg class="ic"><use href="#i-check"/></svg>Images tagged with branch, commit SHA and latest</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Deploy job on a self-hosted runner with Docker Compose</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Lint matrix across Python 3.9 to 3.12</li>
+        </ul>
+        <ul class="chips"><li>GitHub Actions</li><li>Docker</li><li>Docker Hub</li><li>Docker Compose</li><li>Flask</li><li>GitHub Pages</li></ul>
+        <div class="links"><a class="btn mag" href="https://github.com/saivaishno143/GithubActions-Demo" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>View the repo</a><small>No live demo for this project</small></div>
       </div>
     </article>
   </div>
@@ -319,9 +380,9 @@
           <div><small>Email</small><b id="email">vaishnoalladacloud@gmail.com</b></div>
           <div class="act"><button class="mini" id="copyMail" type="button"><svg class="ic" style="width:16px;height:16px"><use href="#i-copy"/></svg><span>Copy</span></button><a class="mini" href="mailto:vaishnoalladacloud@gmail.com">Email me</a></div>
         </div>
-        <a class="crow" href="https://www.linkedin.com/in/vaishno-allada-13571323b" target="_blank" rel="noopener">
+        <a class="crow" href="https://www.linkedin.com/in/vaishno-allada/" target="_blank" rel="noopener">
           <span class="ib"><svg class="ic"><use href="#i-li"/></svg></span>
-          <div><small>LinkedIn</small><b>linkedin.com/in/vaishno-allada-13571323b</b></div>
+          <div><small>LinkedIn</small><b>linkedin.com/in/vaishno-allada</b></div>
         </a>
         <a class="crow" href="https://github.com/saivaishno143" target="_blank" rel="noopener">
           <span class="ib"><svg class="ic"><use href="#i-gh"/></svg></span>
@@ -333,7 +394,7 @@
         </div>
       </div>
       <div class="socials rv">
-        <a class="soc mag" href="https://www.linkedin.com/in/vaishno-allada-13571323b" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-li"/></svg></a>
+        <a class="soc mag" href="https://www.linkedin.com/in/vaishno-allada/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-li"/></svg></a>
         <a class="soc mag" href="https://github.com/saivaishno143" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-gh"/></svg></a>
         <a class="soc mag" href="mailto:vaishnoalladacloud@gmail.com" aria-label="Email"><svg style="fill:none;stroke:currentColor;stroke-width:1.7"><use href="#i-mail"/></svg></a>
       </div>
